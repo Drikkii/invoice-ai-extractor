@@ -36,3 +36,5 @@ The checks, INN/KPP validation, Excel and XML export are covered by unit tests w
 ## License
 
 MIT
+
+Author: [Pavel (Drikkii)](https://github.com/Drikkii), full-stack JS/TS developer.
