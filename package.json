@@ -3,7 +3,12 @@
   "version": "0.1.0",
   "description": "LLM extraction of Russian invoices (UPD, TORG-12) with deterministic checks, Excel and XML UPD 5.03 export",
   "type": "module",
-  "scripts": { "test": "node --test", "try": "node scripts/try-recognize.js" },
+  "scripts": {
+    "test": "node --test",
+    "try": "node scripts/try-recognize.js",
+    "eval:checks": "node scripts/eval-checks.js",
+    "eval:extraction": "node scripts/eval-extraction.js"
+  },
   "license": "MIT",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.6.0",

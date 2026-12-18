@@ -23,14 +23,19 @@ The model only reads the document into a strict JSON schema. Everything that can
 ```bash
 npm install
 cp .env.example .env        # add ANTHROPIC_API_KEY
-npm test                    # 17 tests, no API key needed
+npm test                    # 18 tests, no API key needed
 npm run try -- path/to/scan.jpg
 ```
 
 Requires Node.js 20+.
 
-## Tests
+## Evaluation
 
+`npm run eval:checks` injects 11 kinds of known errors (wrong quantity, price, VAT or totals, bad INN/KPP, missing number, future date, missing VAT rate, import without a customs declaration) into 500 seeded synthetic documents. Current result: **5500/5500 injected errors caught, 0/500 false positives on clean documents** (offline, no API key).
+
+`npm run eval:extraction` measures field-level accuracy of the LLM step on hand-labelled documents (see [eval/README.md](eval/README.md)). The harness is ready; accuracy numbers will be published here once a labelled synthetic set is added.
+
+## Tests
 The checks, INN/KPP validation, Excel and XML export are covered by unit tests with synthetic data. No real documents are included in this repository.
 
 ## License
